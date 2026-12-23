@@ -151,6 +151,26 @@ function normalizePlace(place, cityId, cityName) {
   };
 }
 
+async function fetchPlacePhotos(placeId, apiKey) {
+  if (!placeId) return [];
+  try {
+    const response = await fetch(
+      `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`,
+      {
+        headers: {
+          "X-Goog-Api-Key": apiKey,
+          "X-Goog-FieldMask": "photos",
+        },
+      }
+    );
+    if (!response.ok) return [];
+    const data = await response.json();
+    return Array.isArray(data.photos) ? data.photos : [];
+  } catch {
+    return [];
+  }
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== "GET") {
     return res.status(405).json({ error: "Method not allowed" });
@@ -222,8 +242,16 @@ module.exports = async function handler(req, res) {
     }
 
     const data = await response.json();
-    const cafes = (data.places || []).map((place) =>
-      normalizePlace(place, cityId, cityName)
+    // Text Search can omit photo references for some listings. Ask Place Details
+    // for photos only for those cafes, and keep search results if that lookup fails.
+    const cafes = await Promise.all(
+      (data.places || []).map(async (place) => {
+        if (!Array.isArray(place.photos) || place.photos.length === 0) {
+          const photos = await fetchPlacePhotos(place.id, apiKey);
+          if (photos.length) place.photos = photos;
+        }
+        return normalizePlace(place, cityId, cityName);
+      })
     );
 
     res.setHeader("Cache-Control", "s-maxage=1800, stale-while-revalidate=3600");
