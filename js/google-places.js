@@ -145,10 +145,10 @@ const GooglePlacesService = (() => {
   function mapPriceLevel(priceLevel) {
     // Handles both Places API (New) string enums and legacy numeric levels
     if (priceLevel === "PRICE_LEVEL_INEXPENSIVE" || priceLevel === 0 || priceLevel === 1) {
-      return { budget: "budget", priceLabel: "₹ · Budget-friendly (Google)" };
+      return { budget: "budget", priceLabel: "₹ · Budget-friendly" };
     }
     if (priceLevel === "PRICE_LEVEL_MODERATE" || priceLevel === 2) {
-      return { budget: "mid", priceLabel: "₹₹ · Moderate (Google)" };
+      return { budget: "mid", priceLabel: "₹₹ · Moderate" };
     }
     if (
       priceLevel === "PRICE_LEVEL_EXPENSIVE" ||
@@ -156,7 +156,7 @@ const GooglePlacesService = (() => {
       priceLevel === 3 ||
       priceLevel === 4
     ) {
-      return { budget: "premium", priceLabel: "₹₹₹ · Upscale (Google)" };
+      return { budget: "premium", priceLabel: "₹₹₹ · Upscale" };
     }
     return { budget: "mid", priceLabel: "₹₹ · Mid-range (est.)" };
   }
@@ -214,7 +214,7 @@ const GooglePlacesService = (() => {
       ? String(place.editorialSummary)
       : reviews[0] && reviews[0].text
         ? `${reviews[0].text.slice(0, 150)}${reviews[0].text.length > 150 ? "..." : ""}`
-        : `Live Google listing in ${cityName}. Open Google Maps for full visitor details and directions.`;
+        : `Popular cafe in ${cityName}. Open Maps for directions and visitor details.`;
 
     const detailedParagraphs = [];
     if (place.editorialSummary) detailedParagraphs.push(place.editorialSummary);
@@ -222,19 +222,19 @@ const GooglePlacesService = (() => {
       if (rev && rev.text) {
         const author = rev.authorAttribution && rev.authorAttribution.displayName
           ? rev.authorAttribution.displayName
-          : "Google Reviewer";
+          : "Visitor";
         const stars = rev.rating ? ` (${rev.rating}★)` : "";
         detailedParagraphs.push(`“${rev.text.trim()}” — ${author}${stars}`);
       }
     });
     if (detailedParagraphs.length === 0) {
-      detailedParagraphs.push("Google did not return written reviews for this place yet. Tap 'Open in Google Maps' below to check live updates and photos.");
+      detailedParagraphs.push("No written reviews are available yet. Tap 'Open in Maps' below to check photos and visitor updates.");
     }
 
     const weekdayHours =
       place.regularOpeningHours && Array.isArray(place.regularOpeningHours.weekdayDescriptions)
-        ? place.regularOpeningHours.weekdayDescriptions[0] || "See Google Maps"
-        : "See Google Maps";
+        ? place.regularOpeningHours.weekdayDescriptions[0] || "See Maps"
+        : "See Maps";
 
     const neighborhood = place.formattedAddress
       ? place.formattedAddress.split(",").slice(0, 2).join(", ")
@@ -261,7 +261,7 @@ const GooglePlacesService = (() => {
       briefReview: summaryText,
       detailedReview: detailedParagraphs,
       highlights: [
-        place.userRatingCount ? `${place.userRatingCount.toLocaleString()} Google Reviews` : "Live Google Listing",
+        place.userRatingCount ? `${place.userRatingCount.toLocaleString()} Reviews` : "Featured Spot",
         ...inferred.specialties.slice(0, 2).map((s) => OPTION_LABELS.specialty[s]),
       ],
       mapsUrl: place.googleMapsURI || makeMapsUrl(place.displayName || "Cafe", neighborhood, cityName),
@@ -284,12 +284,12 @@ const GooglePlacesService = (() => {
       : [FALLBACK_IMAGE];
 
     const detailedParagraphs = reviews.slice(0, 3).map((r) => {
-      const author = r.author_name || "Google Reviewer";
+      const author = r.author_name || "Visitor";
       const stars = r.rating ? ` (${r.rating}★)` : "";
       return `“${(r.text || "").trim()}” — ${author}${stars}`;
     });
     if (detailedParagraphs.length === 0) {
-      detailedParagraphs.push(`Listed on Google Maps in ${cityName}. Tap 'Open in Google Maps' to view photos, live hours, and customer reviews.`);
+      detailedParagraphs.push(`Popular cafe in ${cityName}. Tap 'Open in Maps' to view photos, live hours, and visitor reviews.`);
     }
 
     const address = place.formatted_address || place.vicinity || cityName;
@@ -313,14 +313,14 @@ const GooglePlacesService = (() => {
       plugPoints: inferred.vibes.includes("work"),
       timings: place.opening_hours && place.opening_hours.isOpen
         ? place.opening_hours.isOpen() ? "Open now" : "Closed now"
-        : "See Google Maps",
+        : "See Maps",
       images: photos,
       briefReview: reviews[0] && reviews[0].text
         ? `${reviews[0].text.slice(0, 150)}${reviews[0].text.length > 150 ? "..." : ""}`
-        : `Live Google cafe in ${cityName} with ${place.user_ratings_total || "verified"} ratings.`,
+        : `Popular cafe in ${cityName} with ${place.user_ratings_total || "verified"} ratings.`,
       detailedReview: detailedParagraphs,
       highlights: [
-        place.user_ratings_total ? `${place.user_ratings_total.toLocaleString()} Google Reviews` : "Live Google Listing",
+        place.user_ratings_total ? `${place.user_ratings_total.toLocaleString()} Reviews` : "Featured Spot",
         ...inferred.specialties.slice(0, 2).map((s) => OPTION_LABELS.specialty[s]),
       ],
       mapsUrl: place.url || makeMapsUrl(place.name || "Cafe", neighborhood, cityName),

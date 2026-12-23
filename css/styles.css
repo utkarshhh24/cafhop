@@ -288,6 +288,44 @@ select {
   margin-top: 2rem;
 }
 
+.card-thumb-strip {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.45rem 0.65rem;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--border);
+}
+
+.card-thumb {
+  width: 48px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 5px;
+  cursor: pointer;
+  opacity: 0.68;
+  border: 1.5px solid transparent;
+  transition: opacity 0.15s ease, border-color 0.15s ease;
+}
+
+.card-thumb:hover,
+.card-thumb.active {
+  opacity: 1;
+  border-color: var(--accent);
+}
+
+.photo-count-pill {
+  position: absolute;
+  bottom: 0.7rem;
+  right: 0.7rem;
+  background: rgba(31, 23, 20, 0.74);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.22rem 0.55rem;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
 /* ── Views ─────────────────────────────────────────────── */
 .view {
   display: none;

@@ -358,12 +358,12 @@ function updateLiveResultsBanner() {
   const cityName = getCityName(state.answers.city);
   if (state.liveResultsActive) {
     el.resultsLiveBanner.classList.remove("hidden");
-    el.resultsLiveStatus.textContent = `Showing ${state.lastResults.length} live cafes from Google in ${cityName}`;
-    el.fetchLiveResultsBtn.textContent = "↻ Refresh Results";
+    el.resultsLiveStatus.textContent = `Showing ${state.lastResults.length} recommendations in ${cityName}`;
+    el.fetchLiveResultsBtn.textContent = "↻ Refresh";
   } else if (GooglePlacesService.hasApiKey()) {
     el.resultsLiveBanner.classList.remove("hidden");
     el.resultsLiveStatus.textContent = `Curated selections in ${cityName}`;
-    el.fetchLiveResultsBtn.textContent = "Refresh from Google";
+    el.fetchLiveResultsBtn.textContent = "↻ Refresh";
   } else {
     el.resultsLiveBanner.classList.add("hidden");
   }
@@ -377,7 +377,7 @@ async function fetchLiveQuizResults() {
   const cityName = getCityName(state.answers.city);
   const query = GooglePlacesService.buildQuizQuery(state.answers);
   el.fetchLiveResultsBtn.disabled = true;
-  el.resultsLiveStatus.textContent = `Searching Google Places for cafes in ${cityName}...`;
+  el.resultsLiveStatus.textContent = `Finding cafes in ${cityName}...`;
 
   try {
     const response = await GooglePlacesService.searchCafes({
@@ -402,10 +402,10 @@ async function fetchLiveQuizResults() {
     state.liveResultsActive = true;
     renderResults();
     updateLiveResultsBanner();
-    showToast(`Loaded ${liveCafes.length} live cafes from Google!`);
+    showToast(`Loaded ${liveCafes.length} cafes!`);
   } catch (err) {
-    el.resultsLiveStatus.textContent = err.message || "Could not fetch live cafes from Google.";
-    showToast("Google Places request failed — check your API key");
+    el.resultsLiveStatus.textContent = err.message || "Could not refresh recommendations right now.";
+    showToast("Unable to refresh cafes right now");
   } finally {
     el.fetchLiveResultsBtn.disabled = false;
   }
@@ -454,18 +454,44 @@ function createCafeCardHTML(cafe, options = {}) {
         .map((v) => `<span class="neutral-tag">${OPTION_LABELS.vibe[v]}</span>`)
         .join("");
 
+  const previewImages = Array.isArray(cafe.images) && cafe.images.length
+    ? cafe.images
+    : [FALLBACK_IMAGE];
+
+  const thumbStripHTML =
+    previewImages.length > 1
+      ? `<div class="card-thumb-strip" aria-label="Cafe photo previews">
+          ${previewImages
+            .slice(0, 4)
+            .map(
+              (img, idx) => `
+              <img
+                src="${img}"
+                alt="${cafe.name} preview ${idx + 1}"
+                class="card-thumb ${idx === 0 ? "active" : ""}"
+                loading="lazy"
+                data-card-thumb
+                onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+              />
+            `
+            )
+            .join("")}
+        </div>`
+      : "";
+
   return `
     <article class="cafe-card ${rank === 1 ? "top-pick" : ""}">
       <div class="card-media">
         <img
-          src="${cafe.images[0]}"
+          src="${previewImages[0]}"
           alt="${cafe.name} in ${cafe.cityName}"
           loading="lazy"
+          data-card-main
           onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
         />
         ${rank && rankLabels[rank] ? `<span class="rank-badge">${rankLabels[rank]}</span>` : ""}
-        ${cafe.source === "google" ? `<span class="source-badge">Google</span>` : ""}
         ${match ? `<span class="match-badge">${match.percentage}% Match</span>` : ""}
+        ${previewImages.length > 1 ? `<span class="photo-count-pill">${previewImages.length} photos</span>` : ""}
         <button
           type="button"
           class="fav-btn"
@@ -476,6 +502,7 @@ function createCafeCardHTML(cafe, options = {}) {
           ${saved ? "❤️" : "🤍"}
         </button>
       </div>
+      ${thumbStripHTML}
 
       <div class="card-body">
         <div class="card-meta-top">
@@ -520,6 +547,21 @@ function bindCardEvents(container) {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
       toggleSave(btn.dataset.fav);
+    });
+  });
+
+  // Live thumbnail switcher right on each cafe preview card
+  container.querySelectorAll(".cafe-card").forEach((card) => {
+    const mainImg = card.querySelector("[data-card-main]");
+    const thumbs = card.querySelectorAll("[data-card-thumb]");
+    if (!mainImg || thumbs.length === 0) return;
+    thumbs.forEach((thumb) => {
+      thumb.addEventListener("click", (e) => {
+        e.stopPropagation();
+        mainImg.src = thumb.src;
+        thumbs.forEach((t) => t.classList.remove("active"));
+        thumb.classList.add("active");
+      });
     });
   });
 }
@@ -771,7 +813,7 @@ function openCafeModal(cafeId, matchObj = null) {
           rel="noopener noreferrer"
           class="btn btn-primary"
         >
-          📍 Open in Google Maps
+          📍 Open in Maps
         </a>
         <a
           href="${cafe.googlePhotosUrl}"
@@ -779,7 +821,7 @@ function openCafeModal(cafeId, matchObj = null) {
           rel="noopener noreferrer"
           class="btn btn-ghost"
         >
-          🖼️ More Photos on Google
+          🖼️ More Photos
         </a>
         <button type="button" class="btn btn-ghost" id="modalFavBtn">
           ${saved ? "❤️ Saved" : "🤍 Save Cafe"}

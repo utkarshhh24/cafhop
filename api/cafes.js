@@ -22,16 +22,16 @@ const SPECIALTY_LABELS = {
 
 function mapPriceLevel(priceLevel) {
   if (priceLevel === "PRICE_LEVEL_INEXPENSIVE") {
-    return { budget: "budget", priceLabel: "₹ · Budget-friendly (Google)" };
+    return { budget: "budget", priceLabel: "₹ · Budget-friendly" };
   }
   if (priceLevel === "PRICE_LEVEL_MODERATE") {
-    return { budget: "mid", priceLabel: "₹₹ · Moderate (Google)" };
+    return { budget: "mid", priceLabel: "₹₹ · Moderate" };
   }
   if (
     priceLevel === "PRICE_LEVEL_EXPENSIVE" ||
     priceLevel === "PRICE_LEVEL_VERY_EXPENSIVE"
   ) {
-    return { budget: "premium", priceLabel: "₹₹₹ · Upscale (Google)" };
+    return { budget: "premium", priceLabel: "₹₹₹ · Upscale" };
   }
   return { budget: "mid", priceLabel: "₹₹ · Mid-range (est.)" };
 }
@@ -91,25 +91,25 @@ function normalizePlace(place, cityId, cityName) {
     ? editorial
     : firstReviewText
       ? `${firstReviewText.slice(0, 155)}${firstReviewText.length > 155 ? "..." : ""}`
-      : `Live Google listing in ${cityName}. Open Google Maps for directions and live updates.`;
+      : `Popular cafe in ${cityName}. Open Maps for directions, timings, and latest updates.`;
 
   const detailedReview = [];
   if (editorial) detailedReview.push(editorial);
   reviews.slice(0, 3).forEach((rev) => {
     const text = rev.text?.text || rev.originalText?.text || "";
     if (text) {
-      const author = rev.authorAttribution?.displayName || "Google Reviewer";
+      const author = rev.authorAttribution?.displayName || "Visitor";
       const stars = rev.rating ? ` (${rev.rating}★)` : "";
       detailedReview.push(`“${text.trim()}” — ${author}${stars}`);
     }
   });
   if (detailedReview.length === 0) {
     detailedReview.push(
-      "Google did not return written reviews for this cafe yet. Tap 'Open in Google Maps' below to check visitor photos and reviews."
+      "No written visitor reviews are available yet. Tap 'Open in Maps' below to view photos and recent updates."
     );
   }
 
-  const weekdayDesc = place.regularOpeningHours?.weekdayDescriptions?.[0] || "See Google Maps";
+  const weekdayDesc = place.regularOpeningHours?.weekdayDescriptions?.[0] || "See Maps";
   const address = place.formattedAddress || cityName;
   const neighborhood = address.split(",").slice(0, 2).join(", ");
 
@@ -135,8 +135,8 @@ function normalizePlace(place, cityId, cityName) {
     detailedReview,
     highlights: [
       place.userRatingCount
-        ? `${place.userRatingCount.toLocaleString("en-IN")} Google Reviews`
-        : "Live Google Listing",
+        ? `${place.userRatingCount.toLocaleString("en-IN")} Reviews`
+        : "Featured Spot",
       ...inferred.specialties.slice(0, 2).map((s) => SPECIALTY_LABELS[s]),
     ],
     mapsUrl:
@@ -216,7 +216,7 @@ module.exports = async function handler(req, res) {
       const errText = await response.text();
       return res.status(response.status).json({
         configured: true,
-        error: "Google Places API returned an error.",
+        error: "Unable to load cafe listings right now.",
         details: errText.slice(0, 400),
       });
     }
