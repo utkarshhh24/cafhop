@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafhop — Find Your Perfect Cafe in India</title>
+  <meta
+    name="description"
+    content="Answer 5 quick questions to discover the best matching cafes across 8 major Indian cities, complete with photo galleries, brief & detailed reviews, and Google Maps links."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" id="brandHome" aria-label="Cafhop Home">
+        <span class="brand-mark" aria-hidden="true">☕</span>
+        <span class="brand-name">Cafhop</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Primary navigation">
+        <button class="nav-tab active" data-view="quiz" type="button">
+          Discover
+        </button>
+        <button class="nav-tab" data-view="saved" type="button">
+          Saved <span class="saved-count" id="savedCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ── QUIZ VIEW ──────────────────────────────────────── -->
+    <section class="view active" id="view-quiz">
+      <!-- Hero Intro -->
+      <div class="container hero" id="heroSection">
+        <p class="eyebrow">Curated across 8 major Indian cities</p>
+        <h1 class="hero-title">
+          Five curated questions.<br />
+          <span>Find a table worth the trip.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Select your city, atmosphere, budget, craving, and setting. Cafhop pairs you with standout cafes across India — complete with photo galleries, editorial reviews, and direct Google Maps directions.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" id="startQuizBtn" type="button">
+            Start Hopping
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <div class="city-strip" aria-label="Quick start by city">
+          <span class="city-strip-label">Select a city to begin:</span>
+          <div class="city-pills" id="heroCityPills"></div>
+        </div>
+      </div>
+
+      <!-- Quiz Card -->
+      <div class="container quiz-wrapper hidden" id="quizSection">
+        <div class="quiz-card">
+          <div class="quiz-top">
+            <span class="step-label" id="stepLabel">Question 1 of 5</span>
+            <button class="text-btn" id="resetToHomeBtn" type="button">✕ Exit</button>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+
+          <div class="quiz-body" id="quizBody">
+            <h2 class="quiz-question" id="quizQuestion"></h2>
+            <p class="quiz-subtitle" id="quizSubtitle"></p>
+            <div class="options-grid" id="optionsGrid"></div>
+          </div>
+
+          <div class="quiz-footer">
+            <button class="btn btn-ghost" id="prevBtn" type="button">
+              ← Back
+            </button>
+            <button class="btn btn-primary" id="nextBtn" type="button" disabled>
+              Next →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Results -->
+      <div class="container results-section hidden" id="resultsSection">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow" id="resultsEyebrow">Curated selections</p>
+            <h2 class="section-title" id="resultsTitle">Recommended Cafes</h2>
+          </div>
+          <div class="results-actions">
+            <button class="btn btn-ghost" id="editAnswersBtn" type="button">
+              Refine Preferences
+            </button>
+            <button class="btn btn-primary" id="retakeQuizBtn" type="button">
+              ↻ Hop Again
+            </button>
+          </div>
+        </div>
+
+        <div class="answer-chips" id="answerChips"></div>
+
+        <div class="live-banner hidden" id="resultsLiveBanner">
+          <span id="resultsLiveStatus">Showing curated cafes</span>
+          <button class="btn btn-sm btn-ghost" id="fetchLiveResultsBtn" type="button">
+            🌐 Fetch Live Google Cafes
+          </button>
+        </div>
+
+        <div class="cafe-grid results-grid" id="resultsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ── EXPLORE ALL VIEW (hidden: quiz suggestions only) ── -->
+    <section class="view hidden" id="view-explore" aria-hidden="true">
+      <div class="container section-wrap">
+        <div class="explore-header">
+          <div>
+            <p class="eyebrow">Full Directory</p>
+            <h2 class="section-title">Explore Indian Cafes</h2>
+          </div>
+          <p class="result-meta" id="exploreCount">Showing 32 cafes</p>
+        </div>
+
+        <div class="filter-bar">
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search by cafe name, neighborhood, or dish..."
+            aria-label="Search cafes"
+          />
+          <select id="cityFilter" class="filter-select" aria-label="Filter by city">
+            <option value="all">All Cities</option>
+          </select>
+          <select id="budgetFilter" class="filter-select" aria-label="Filter by budget">
+            <option value="all">Any Budget</option>
+            <option value="budget">₹ Pocket-Friendly</option>
+            <option value="mid">₹₹ Casual Comfort</option>
+            <option value="premium">₹₹₹ Treat Yourself</option>
+          </select>
+          <select id="specialtyFilter" class="filter-select" aria-label="Filter by specialty">
+            <option value="all">Any Craving</option>
+            <option value="coffee">Specialty Coffee</option>
+            <option value="tea">Tea & Chai</option>
+            <option value="bakery">Bakery & Desserts</option>
+            <option value="brunch">Meals & Brunch</option>
+          </select>
+        </div>
+
+        <div class="live-banner" id="exploreLiveBanner">
+          <span id="exploreLiveStatus">Showing curated Indian cafes. Connect Google API to load live cafes for any city.</span>
+          <div class="live-banner-actions">
+            <button class="btn btn-sm btn-ghost" id="fetchExploreGoogleBtn" type="button">
+              🌐 Load Live from Google
+            </button>
+            <button class="btn btn-sm btn-ghost hidden" id="switchExploreCuratedBtn" type="button">
+              Show Curated
+            </button>
+          </div>
+        </div>
+
+        <div class="cafe-grid" id="exploreGrid"></div>
+        <div class="load-more-wrap hidden" id="loadMoreWrap">
+          <button class="btn btn-primary" id="loadMoreGoogleBtn" type="button">
+            Load More Cafes from Google
+          </button>
+        </div>
+        <div class="empty-state hidden" id="exploreEmpty">
+          <p class="empty-icon">🔍</p>
+          <h3>No cafes match those filters</h3>
+          <p>Try clearing your search or choosing another city.</p>
+          <button class="btn btn-primary" id="clearFiltersBtn" type="button">Clear Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SAVED VIEW ─────────────────────────────────────── -->
+    <section class="view" id="view-saved">
+      <div class="container section-wrap">
+        <div class="explore-header">
+          <div>
+            <p class="eyebrow">Your Shortlist</p>
+            <h2 class="section-title">Saved Cafes</h2>
+          </div>
+          <p class="result-meta" id="savedMeta">0 cafes saved</p>
+        </div>
+
+        <div class="cafe-grid" id="savedGrid"></div>
+        <div class="empty-state hidden" id="savedEmpty">
+          <p class="empty-icon">🤍</p>
+          <h3>No saved cafes yet</h3>
+          <p>Save your favorite recommendations to keep a personal shortlist for your next visit.</p>
+          <button class="btn btn-primary" id="savedStartQuizBtn" type="button">Start Hopping</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Cafe Detail Modal -->
+  <div class="modal-backdrop hidden" id="cafeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <button class="modal-close" id="modalCloseBtn" type="button" aria-label="Close review modal">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Cafhop</strong></p>
+      <p class="footer-note">
+        Curated imagery with direct links to Google Maps & Google Photos for every cafe.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Optional local config (gitignored) for keeping your API key out of GitHub -->
+  <script src="config.local.js" onerror=""></script>
+  <script src="js/data.js"></script>
+  <script src="js/google-places.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
