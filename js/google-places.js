@@ -406,41 +406,7 @@ const GooglePlacesService = (() => {
     });
   }
 
-  // Guard against showing a different business's photos.
-  function isSameCafe(expected, found) {
-    const generic = new Set(["cafe", "coffee", "the", "house", "roasters", "specialty",
-      "speciality", "bar", "store", "bakery", "lounge", "books", "chai", "by", "since", "and"]);
-    const words = (name) =>
-      String(name).toLowerCase().replace(/\(.*?\)/g, " ").replace(/['’]/g, "")
-        .split(/[^a-z0-9]+/).filter((w) => w && !generic.has(w));
-    const foundWords = new Set(words(found));
-    return words(expected).some((w) => foundWords.has(w));
-  }
-
-  // Real photos for one curated cafe. Returns [] when there is no confident match.
-  async function findCafePhotos(cafe) {
-    const query = `${cafe.name}, ${cafe.address}`;
-
-    if (proxyConfigured) {
-      const res = await fetch(`/api/cafes?${new URLSearchParams({ lookup: query })}`);
-      if (!res.ok) throw new Error("Photo lookup failed.");
-      const match = await res.json();
-      return isSameCafe(cafe.name, match.name) ? match.images || [] : [];
-    }
-
-    const maps = await loadGoogleMapsSdk();
-    const { places } = await maps.places.Place.searchByText({
-      textQuery: query,
-      maxResultCount: 1,
-      fields: ["displayName", "photos"],
-    });
-    const place = places && places[0];
-    if (!place || !isSameCafe(cafe.name, place.displayName)) return [];
-    return (place.photos || []).slice(0, 4).map((p) => p.getURI({ maxWidth: 1000 }));
-  }
-
   return {
-    findCafePhotos,
     checkProxyStatus,
     isProxyActive,
     getApiKey,

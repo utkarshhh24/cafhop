@@ -13,7 +13,7 @@ const FALLBACK_IMAGE =
       </defs>
       <rect width="800" height="500" fill="url(#g)"/>
       <text x="50%" y="48%" dominant-baseline="middle" text-anchor="middle" font-family="Georgia, serif" font-size="64" fill="#b85d32">☕</text>
-      <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="600" fill="#655750">Photo not available</text>
+      <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="24" font-weight="600" fill="#655750">Cafhop</text>
     </svg>
   `);
 
@@ -101,31 +101,6 @@ function findCafeById(cafeId) {
 
 function registerLiveCafes(cafes) {
   cafes.forEach((cafe) => state.liveCafesCache.set(cafe.id, cafe));
-}
-
-// ── Real Photos for Curated Cafes ────────────────────────
-const photoLookups = new Set();
-
-async function loadRealPhotos(cafes) {
-  if (!GooglePlacesService.hasApiKey()) return;
-  const pending = cafes.filter(
-    (c) => c.source !== "google" && !photoLookups.has(c.id)
-  );
-  if (pending.length === 0) return;
-  pending.forEach((c) => photoLookups.add(c.id));
-
-  await Promise.all(
-    pending.map(async (cafe) => {
-      try {
-        cafe.images = await GooglePlacesService.findCafePhotos(cafe);
-      } catch {
-        photoLookups.delete(cafe.id); // allow a retry on the next render
-        return;
-      }
-    })
-  );
-
-  if (pending.some((c) => c.images.length)) refreshVisibleCards();
 }
 
 // ── Label Lookup Helpers ─────────────────────────────────
@@ -457,7 +432,6 @@ function renderResults() {
     .join("");
 
   bindCardEvents(el.resultsGrid);
-  loadRealPhotos(state.lastResults.map((m) => m.cafe));
 }
 
 // ── Shared Card Builder ──────────────────────────────────
@@ -733,7 +707,6 @@ function renderSaved() {
   el.savedEmpty.classList.add("hidden");
   el.savedGrid.innerHTML = savedCafes.map((cafe) => createCafeCardHTML(cafe)).join("");
   bindCardEvents(el.savedGrid);
-  loadRealPhotos(savedCafes);
 }
 
 // ── Cafe Detail Modal ────────────────────────────────────
@@ -748,7 +721,7 @@ function openCafeModal(cafeId, matchObj = null) {
       <img
         id="modalMainImg"
         class="gallery-main"
-        src="${cafe.images[0] || FALLBACK_IMAGE}"
+        src="${cafe.images[0]}"
         alt="${cafe.name}"
         onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
       />
@@ -1065,7 +1038,6 @@ async function init() {
   // Auto-detect Vercel serverless Google Places proxy for all visitors
   await GooglePlacesService.checkProxyStatus();
   updateApiStatusUI();
-  refreshVisibleCards();
 }
 
 init();
