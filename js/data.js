@@ -1,23 +1,3 @@
-// Curated cafe photography pool (royalty-free Unsplash images)
-const PHOTO_POOL = {
-  espressoBar: "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1000&q=80",
-  cozyInterior: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1000&q=80",
-  pourOver: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1000&q=80",
-  gardenCafe: "https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1000&q=80",
-  bakerySpread: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80",
-  minimalCafe: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=80",
-  laptopWork: "https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1000&q=80",
-  rooftopCafe: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=1000&q=80",
-  artisanTea: "https://images.unsplash.com/photo-1563822249548-9a72b6353cd1?auto=format&fit=crop&w=1000&q=80",
-  brunchPlate: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=1000&q=80",
-  dessertCase: "https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?auto=format&fit=crop&w=1000&q=80",
-  warmCorner: "https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=1000&q=80",
-  icedCoffee: "https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=1000&q=80",
-  croissant: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1000&q=80",
-  heritageCafe: "https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=80",
-  modernCounter: "https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1000&q=80",
-};
-
 const CITIES = [
   { id: "mumbai", name: "Mumbai", tagline: "Coastal roasters & heritage corners" },
   { id: "delhi", name: "Delhi NCR", tagline: "Sunlit courtyards & literary cafes" },
@@ -119,7 +99,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "7:30 AM – 10:30 PM",
-    images: [PHOTO_POOL.modernCounter, PHOTO_POOL.croissant, PHOTO_POOL.pourOver],
     briefReview: "Iconic Bandra roastery pairing single-estate Indian coffees with laminated pastries inside a restored bungalow.",
     detailedReview: [
       "Tucked inside a leafy Bandra lane, Subko feels like a love letter to South Asian craft. The restored bungalow blends exposed stone, warm teak accents, and the irresistible aroma of freshly roasted beans and butter-rich sourdough croissants.",
@@ -144,7 +123,6 @@ const RAW_CAFES = [
     wifi: false,
     plugPoints: false,
     timings: "10:30 AM – 10:30 PM",
-    images: [PHOTO_POOL.gardenCafe, PHOTO_POOL.artisanTea, PHOTO_POOL.warmCorner],
     briefReview: "Beloved open-air theatre courtyard famous for cutting Irish coffee, warm parathas, and fairy-lit conversations.",
     detailedReview: [
       "Attached to Mumbai's iconic Prithvi Theatre, this bamboo-shaded courtyard has been a creative hangout for decades. Under strings of warm fairy lights, you'll find students, actors, and friends trading stories over steaming cups of Sulemani chai and Irish coffee.",
@@ -169,7 +147,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "8:00 AM – 11:00 PM",
-    images: [PHOTO_POOL.cozyInterior, PHOTO_POOL.brunchPlate, PHOTO_POOL.espressoBar],
     briefReview: "Art-district favorite with dark wood shelves, organic coffees, and comforting all-day brunch plates.",
     detailedReview: [
       "Set on a cobblestone lane in South Mumbai's art precinct, Kala Ghoda Cafe exudes old-world warmth. High ceilings, wooden tables, and curated indie playlists make it equally inviting for solo reading or a slow catch-up.",
@@ -194,7 +171,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "7:00 AM – 10:30 PM",
-    images: [PHOTO_POOL.icedCoffee, PHOTO_POOL.brunchPlate, PHOTO_POOL.minimalCafe],
     briefReview: "Breezy Bandra neighborhood spot known for iced lattes, gourmet sourdough sandwiches, and vibrant energy.",
     detailedReview: [
       "Small in footprint but huge in personality, Boojee captures Bandra's modern cafe culture. Bright white walls, wooden benches spilling onto the sidewalk, and crisp morning light make it an effortless weekend staple.",
@@ -221,7 +197,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "11:00 AM – 11:00 PM",
-    images: [PHOTO_POOL.gardenCafe, PHOTO_POOL.bakerySpread, PHOTO_POOL.rooftopCafe],
     briefReview: "Lush botanical cafe draped in vines and soft lights, serving wood-fired pizzas and decadent desserts.",
     detailedReview: [
       "Diggin is practically synonymous with Delhi's aesthetic cafe scene. With brick archways, hanging ferns, and golden fairy lights, every corner feels intentionally styled for leisurely afternoons and evening dates.",
@@ -246,7 +221,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "7:30 AM – 10:00 PM",
-    images: [PHOTO_POOL.laptopWork, PHOTO_POOL.pourOver, PHOTO_POOL.minimalCafe],
     briefReview: "Spacious specialty roastery tucked inside Champa Gali with reliable Wi-Fi, great acoustics, and fresh bakes.",
     detailedReview: [
       "Hidden behind Saket's Champa Gali lanes, this Blue Tokai flagship pairs crisp industrial-minimalist interiors with a peaceful courtyard. You can actually watch roasting sessions happen behind glass on select days.",
@@ -271,7 +245,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "11:00 AM – 11:00 PM",
-    images: [PHOTO_POOL.artisanTea, PHOTO_POOL.warmCorner, PHOTO_POOL.heritageCafe],
     briefReview: "Whimsical indie tea & coffee house celebrated for spiced chais, cinnamon rolls, and a tiny reading loft.",
     detailedReview: [
       "Jugmug Thela radiates warmth and curiosity. Built around quirky wooden decor, a tiny book-lined reading loft, and lantern-lit outdoor seating, it feels worlds away from Delhi's traffic.",
@@ -296,7 +269,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "8:00 AM – 10:00 PM",
-    images: [PHOTO_POOL.dessertCase, PHOTO_POOL.brunchPlate, PHOTO_POOL.rooftopCafe],
     briefReview: "Tibetan-colony legend serving towering pancake stacks, mud cakes, and Himalayan coffee at friendly prices.",
     detailedReview: [
       "Walking through Majnu Ka Tila's prayer-flag lanes to reach AMA Cafe is part of the charm. Inside, minimalist wooden seating spans multiple sunlit floors with a lively, youthful crowd.",
@@ -323,7 +295,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "8:00 AM – 11:30 PM",
-    images: [PHOTO_POOL.laptopWork, PHOTO_POOL.espressoBar, PHOTO_POOL.modernCounter],
     briefReview: "Bengaluru's classic startup-and-student workspace cafe with reliable espresso, fast Wi-Fi, and spacious tables.",
     detailedReview: [
       "Indiranagar's 12th Main outlet of Third Wave Coffee sits right at the heart of the city's laptop culture. Large glass windows let in plenty of daylight while keeping traffic noise muted.",
@@ -348,7 +319,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "8:00 AM – 11:00 PM",
-    images: [PHOTO_POOL.minimalCafe, PHOTO_POOL.pourOver, PHOTO_POOL.rooftopCafe],
     briefReview: "Architectural flagship roastery featuring farm-to-cup Araku beans, a stunning rooftop, and refined plates.",
     detailedReview: [
       "Designed like a sculptural sanctuary, ARAKU's flagship spans a soaring glass atrium, a sensory brew bar, and a breezy terrace overhead. It feels more like a contemporary gallery than a neighborhood cafe.",
@@ -373,7 +343,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "10:00 AM – 10:30 PM",
-    images: [PHOTO_POOL.gardenCafe, PHOTO_POOL.dessertCase, PHOTO_POOL.heritageCafe],
     briefReview: "Converted heritage house in Koramangala beloved for banoffee pie, tiled courtyards, and unhurried charm.",
     detailedReview: [
       "DYU Art Cafe feels like hanging out at a creative friend's sunlit villa. Mangalore tiles, potted palms, local artwork on the walls, and open-air nooks give it unmistakable old-Bengaluru warmth.",
@@ -398,7 +367,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "8:00 AM – 11:00 PM",
-    images: [PHOTO_POOL.cozyInterior, PHOTO_POOL.croissant, PHOTO_POOL.laptopWork],
     briefReview: "Bright, modern cafe built specifically for creators — complete with bookable meeting pods and killer coffee.",
     detailedReview: [
       "Paper & Pie nails the balance between Scandinavian cafe aesthetics and serious productivity. Soft sage-and-oak interiors keep visual calm high even when the cafe is buzzing.",
@@ -425,7 +393,6 @@ const RAW_CAFES = [
     wifi: false,
     plugPoints: false,
     timings: "6:00 AM – 7:30 PM",
-    images: [PHOTO_POOL.heritageCafe, PHOTO_POOL.artisanTea, PHOTO_POOL.espressoBar],
     briefReview: "Pune's quintessential Irani cafe — legendary bun maska, Irani chai, and double-cheese omelettes since 1978.",
     detailedReview: [
       "No Pune cafe list is complete without Vohuman. Stepping inside feels like pressing pause on time: marble-topped tables, brisk chatter, steaming kettles, and plates flying out of the kitchen in minutes.",
@@ -450,7 +417,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "10:30 AM – 10:00 PM",
-    images: [PHOTO_POOL.warmCorner, PHOTO_POOL.artisanTea, PHOTO_POOL.cozyInterior],
     briefReview: "Independent bookstore-cafe filled with curated reads, ginger chai, warm community events, and peaceful nooks.",
     detailedReview: [
       "Pagdandi is the kind of hidden gem every reader dreams of finding. Floor-to-ceiling shelves of indie fiction, poetry, and non-fiction surround warm wooden desks and cushioned corners.",
@@ -475,7 +441,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "9:00 AM – 11:30 PM",
-    images: [PHOTO_POOL.gardenCafe, PHOTO_POOL.brunchPlate, PHOTO_POOL.dessertCase],
     briefReview: "Dreamy Koregaon Park bungalow with floral-chic decor, European brunch plates, and photogenic desserts.",
     detailedReview: [
       "Tucked under Koregaon Park's famous canopy of rain trees, Pimlico leans joyfully into bright pastel charm, botanical wallpaper, and sunlit garden seating.",
@@ -500,7 +465,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "8:00 AM – 10:30 PM",
-    images: [PHOTO_POOL.pourOver, PHOTO_POOL.minimalCafe, PHOTO_POOL.icedCoffee],
     briefReview: "Minimalist specialty roastery acclaimed for precision pour-overs, cold brews, and tranquil courtyard seating.",
     detailedReview: [
       "Grey Soul has quickly become Pune's gold standard for serious specialty coffee. Clean concrete, warm timber, and leafy outdoor benches create an unhurried, zen-like vibe.",
@@ -527,7 +491,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "8:00 AM – 11:00 PM",
-    images: [PHOTO_POOL.gardenCafe, PHOTO_POOL.icedCoffee, PHOTO_POOL.pourOver],
     briefReview: "Lush Banjara Hills bungalow famous for its signature cranberry coffee, breezy lawn, and warm lighting.",
     detailedReview: [
       "Set inside a sprawling whitewashed bungalow with a shaded front lawn, Roastery Coffee House practically defined Hyderabad's modern cafe wave. Even when full, the open courtyard keeps it feeling breezy.",
@@ -552,7 +515,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "8:00 AM – 11:00 PM",
-    images: [PHOTO_POOL.minimalCafe, PHOTO_POOL.modernCounter, PHOTO_POOL.croissant],
     briefReview: "Sleek monochrome roastery delivering crisp espresso tonics, artisanal croissants, and calm focus energy.",
     detailedReview: [
       "True Black brings a sharp, gallery-like minimalist aesthetic to Jubilee Hills. High ceilings, sculptural stone counters, and disciplined acoustic design make it feel effortlessly upscale.",
@@ -577,7 +539,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "12:00 PM – 10:30 PM",
-    images: [PHOTO_POOL.rooftopCafe, PHOTO_POOL.gardenCafe, PHOTO_POOL.artisanTea],
     briefReview: "Tree-shaded garden oasis offering continental comfort food, iced teas, and mellow acoustic evenings.",
     detailedReview: [
       "Tucked off Jubilee Hills' main roads, Autumn Leaf feels like stepping into a leafy backyard retreat. Bamboo screens, wooden garden tables, and warm pendant lamps create instant calm.",
@@ -602,7 +563,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "10:00 AM – 10:00 PM",
-    images: [PHOTO_POOL.warmCorner, PHOTO_POOL.artisanTea, PHOTO_POOL.heritageCafe],
     briefReview: "Beloved cultural space serving ultra-affordable Irani chai, samosas, and creative student community energy.",
     detailedReview: [
       "More than just a cafe, Lamakaan is Hyderabad's open cultural living room. You'll find theatre rehearsals, poetry circles, and college students sketching under the banyan tree.",
@@ -629,7 +589,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "7:30 AM – 9:45 PM",
-    images: [PHOTO_POOL.rooftopCafe, PHOTO_POOL.artisanTea, PHOTO_POOL.brunchPlate],
     briefReview: "Jaipur's iconic rooftop tea house overlooking Central Park with 40+ chai blends and quirky Indian snacks.",
     detailedReview: [
       "Tapri Central turns the humble Indian chai tapri into a joyful rooftop ritual. Overlooking the lush expanse of Central Park, the breezy terrace is filled with cheerful chatter from sunrise to sunset.",
@@ -654,7 +613,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "8:00 AM – 10:00 PM",
-    images: [PHOTO_POOL.laptopWork, PHOTO_POOL.pourOver, PHOTO_POOL.minimalCafe],
     briefReview: "Airy, thoughtfully lit specialty roaster widely praised as Jaipur's best spot for pour-overs and deep work.",
     detailedReview: [
       "Curious Life pioneered third-wave coffee in Jaipur. Clean sunlit interiors, warm wood counters, and friendly baristas make it welcoming whether you're a coffee aficionado or just discovering filter brews.",
@@ -679,7 +637,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "10:00 AM – 7:30 PM",
-    images: [PHOTO_POOL.bakerySpread, PHOTO_POOL.cozyInterior, PHOTO_POOL.dessertCase],
     briefReview: "Organic farm-to-table cafe beloved for crisp salads, warm quiches, and homemade carrot cake.",
     detailedReview: [
       "Attached to Jaipur's beloved block-print boutique, Anokhi Cafe celebrates fresh, seasonal, organic cooking in a calm and sunlit space.",
@@ -704,7 +661,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "8:00 AM – 10:00 PM",
-    images: [PHOTO_POOL.rooftopCafe, PHOTO_POOL.icedCoffee, PHOTO_POOL.heritageCafe],
     briefReview: "Unbeatable terrace directly facing Hawa Mahal — perfect for golden-hour photos and slow coffees.",
     detailedReview: [
       "Perched right across the street from the iconic pink facade of Hawa Mahal, this rooftop cafe delivers one of the most dramatic views in all of India.",
@@ -731,7 +687,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "10:00 AM – 11:00 PM",
-    images: [PHOTO_POOL.gardenCafe, PHOTO_POOL.dessertCase, PHOTO_POOL.brunchPlate],
     briefReview: "Colonial-era mansion set inside a lush botanical garden with airy veranda seating and classic desserts.",
     detailedReview: [
       "Amethyst feels like an enchanted secret garden in the heart of Chennai. Grand colonial columns, blooming bougainvillea, and quiet stone paths turn even a simple coffee into an occasion.",
@@ -756,7 +711,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "8:00 AM – 10:30 PM",
-    images: [PHOTO_POOL.espressoBar, PHOTO_POOL.laptopWork, PHOTO_POOL.modernCounter],
     briefReview: "Sleek specialty coffee bar blending modern espresso craft with Chennai's proud filter-coffee heritage.",
     detailedReview: [
       "In a city steeped in coffee tradition, this modern Alwarpet brew bar honors both classic chicory filter depth and crisp third-wave roasts. Warm timber interiors and comfortable chairs invite long stays.",
@@ -781,7 +735,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "9:00 AM – 10:00 PM",
-    images: [PHOTO_POOL.warmCorner, PHOTO_POOL.croissant, PHOTO_POOL.cozyInterior],
     briefReview: "Heartwarming bookstore-bakery run by a social enterprise, serving great coffee, pizzas, and fresh bakes.",
     detailedReview: [
       "Writer's Cafe combines three wonderful things: shelves of affordable books, fresh Swiss-trained bakery items, and genuine community impact (all profits support burn survivors).",
@@ -806,7 +759,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "8:00 AM – 11:00 PM",
-    images: [PHOTO_POOL.brunchPlate, PHOTO_POOL.cozyInterior, PHOTO_POOL.artisanTea],
     briefReview: "Charming Madras-style bungalow serving beloved all-day breakfasts, club sandwiches, and breezy veranda vibes.",
     detailedReview: [
       "With pastel walls, vintage prints, and leafy courtyard views, Chamiers feels timelessly Madras. It's the kind of cafe where families, students, and book clubs happily share the same afternoon.",
@@ -833,7 +785,6 @@ const RAW_CAFES = [
     wifi: false,
     plugPoints: false,
     timings: "9:00 AM – 9:00 PM",
-    images: [PHOTO_POOL.heritageCafe, PHOTO_POOL.espressoBar, PHOTO_POOL.warmCorner],
     briefReview: "Legendary historic hall of Kolkata 'adda' culture — soaring ceilings, black coffee, and unforgettable nostalgia.",
     detailedReview: [
       "Frequented by generations of poets, filmmakers, and university students, College Street's Indian Coffee House is a living museum of Kolkata's intellectual spirit.",
@@ -858,7 +809,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "8:00 AM – 11:00 PM",
-    images: [PHOTO_POOL.gardenCafe, PHOTO_POOL.icedCoffee, PHOTO_POOL.pourOver],
     briefReview: "Restored 1930s South Kolkata house famed for specialty pour-overs, leafy verandas, and warm charm.",
     detailedReview: [
       "Set inside the historic South India Club mansion in Hindustan Park, Roastery blends old-Calcutta architecture with top-notch Indian specialty coffee.",
@@ -883,7 +833,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: false,
     timings: "11:00 AM – 10:30 PM",
-    images: [PHOTO_POOL.bakerySpread, PHOTO_POOL.minimalCafe, PHOTO_POOL.dessertCase],
     briefReview: "Artisanal ceramic-and-craft cafe celebrating hyperlocal Bengali ingredients in refined modern plates.",
     detailedReview: [
       "Sienna pairs a stunning handloom-and-pottery store with one of Kolkata's most creative kitchens. Every plate arrives on handmade stoneware that feels like a piece of art.",
@@ -908,7 +857,6 @@ const RAW_CAFES = [
     wifi: true,
     plugPoints: true,
     timings: "8:00 AM – 10:00 PM",
-    images: [PHOTO_POOL.laptopWork, PHOTO_POOL.croissant, PHOTO_POOL.cozyInterior],
     briefReview: "Cozy American-style bakery cafe cherished by students for chewy cookies, bagels, and steady Wi-Fi.",
     detailedReview: [
       "Bright, welcoming, and refreshingly unpretentious, 8th Day feels like the neighborhood bakery everyone wishes lived down their street.",
@@ -922,6 +870,7 @@ const RAW_CAFES = [
 // Enrich each cafe with generated Google Maps and Google Photos URLs
 const CAFES = RAW_CAFES.map((cafe) => ({
   ...cafe,
+  images: [], // real photos are loaded from Google at runtime
   mapsUrl: makeMapsUrl(cafe.name, cafe.neighborhood, cafe.cityName),
   googlePhotosUrl: makeGooglePhotosUrl(cafe.name, cafe.cityName),
 }));
